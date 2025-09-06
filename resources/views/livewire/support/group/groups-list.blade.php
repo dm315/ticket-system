@@ -45,8 +45,10 @@
                         <th>نام گـــروه</th>
                         <th>زیر گـــروه</th>
                         <th>سر گـــروه</th>
-                        <th>افراد مجموعه</th>
+                        <th>افراد مجموعه
+                        @canany(['update-groups', 'delete-groups'])
                         <th class="text-center">عملیات</th>
+                        @endcanany
                     </tr>
                 </thead>
 
@@ -99,17 +101,23 @@
                                 @endforeach
                             </ul>
                         </td>
+                        @canany(['update-groups', 'delete-groups'])
                         <td class="text-end">
-                            <button type="button" class="btn btn-label-info btn-sm"
-                                    wire:click="edit({{ $group }})"
-                            >
-                                <span class="tf-icons bx bx-edit-alt me-1"></span>ویرایش
-                            </button>
-                            <button type="button" wire:click.prevent="showConfirmRemove({{ $group->id }})"
-                                    class="btn btn-label-danger btn-sm">
-                                <span class="tf-icons bx bx bx-trash me-1"></span>حذف
-                            </button>
+                            @can('update-groups')
+                                <button type="button" class="btn btn-label-info btn-sm"
+                                        wire:click="edit({{ $group }})"
+                                >
+                                    <span class="tf-icons bx bx-edit-alt me-1"></span>ویرایش
+                                </button>
+                            @endcan
+                            @can('delete-groups')
+                                <button type="button" wire:click.prevent="showConfirmRemove({{ $group->id }})"
+                                        class="btn btn-label-danger btn-sm">
+                                    <span class="tf-icons bx bx bx-trash me-1"></span>حذف
+                                </button>
+                            @endcan
                         </td>
+                        @endcanany
                     </tr>
                 @empty
                     <tr class="text-center">

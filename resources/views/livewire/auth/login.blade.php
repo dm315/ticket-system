@@ -129,13 +129,41 @@
                     </div>
                 </button>
             </form>
-            
+
             <p class="text-center">
                 <span>حساب کاربری نداری؟</span>
                 <a href="{{ route('auth.register') }}">
                     <span>ثبت نام کنید</span>
                 </a>
             </p>
+            <div class="divider my-4">
+                <div class="divider-text">اطلاعات کاربران (دمو)</div>
+            </div>
+            <div class="demo-inline-spacing mt-3">
+                <ul class="list-group">
+                    <li class="list-group-item d-flex flex-row-reverse justify-content-between align-items-center">
+                        <div class="d-flex flex-column text-end">
+                            <small class="fw-bold">danial.mobini12@gmail.com</small>
+                            <small>Programmer@1234</small>
+                        </div>
+                        <span class="badge bg-primary">برنامه نویس</span>
+                    </li>
+                    <li class="list-group-item d-flex flex-row-reverse justify-content-between align-items-center">
+                        <div class="d-flex flex-column text-end">
+                            <small class="fw-bold">admin@gmail.com</small>
+                            <small>Admin@1234</small>
+                        </div>
+                        <span class="badge bg-primary">ادمین</span>
+                    </li>
+                    <li class="list-group-item d-flex flex-row-reverse justify-content-between align-items-center">
+                        <div class="d-flex flex-column text-end">
+                            <small class="fw-bold">user@gmail.com</small>
+                            <small>User@1234</small>
+                        </div>
+                        <span class="badge bg-primary">کاربر</span>
+                    </li>
+                </ul>
+            </div>
             <div class="divider my-4">
                 <div class="divider-text">ورود با روش دیگر</div>
             </div>
